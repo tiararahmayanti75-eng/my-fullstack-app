@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+// Menggunakan link Vercel backend kamu yang sudah online
+const API_URL = 'https://my-fullstack-app-liard-phi.vercel.app';
+
 function App() {
   const [message, setMessage] = useState('');
   const [inputData, setInputData] = useState('');
@@ -8,18 +11,18 @@ function App() {
   const [riwayatPesan, setRiwayatPesan] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/').then(res => res.json()).then(data => setMessage(data.message));
+    fetch(`${API_URL}/`).then(res => res.json()).then(data => setMessage(data.message));
     ambilRiwayat();
   }, []);
 
   const ambilRiwayat = () => {
-    fetch('http://localhost:5000/api/pesan').then(res => res.json()).then(data => setRiwayatPesan(data));
+    fetch(`${API_URL}/api/pesan`).then(res => res.json()).then(data => setRiwayatPesan(data));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!inputData.trim()) return;
-    fetch('http://localhost:5000/api/pesan', {
+    fetch(`${API_URL}/api/pesan`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pesan: inputData })
@@ -29,7 +32,7 @@ function App() {
   const handleEdit = (id, teksLama) => {
     const pesanBaru = prompt("Edit pesan Anda:", teksLama);
     if (pesanBaru) {
-      fetch(`http://localhost:5000/api/pesan/${id}`, {
+      fetch(`${API_URL}/api/pesan/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pesan: pesanBaru })
@@ -38,13 +41,13 @@ function App() {
   };
 
   const handleDeleteOne = (id) => {
-    fetch(`http://localhost:5000/api/pesan/${id}`, {
+    fetch(`${API_URL}/api/pesan/${id}`, {
       method: 'DELETE'
     }).then(res => res.json()).then(data => setRiwayatPesan(data.data));
   };
 
   const handleClear = () => {
-    fetch('http://localhost:5000/api/pesan', { method: 'DELETE' })
+    fetch(`${API_URL}/api/pesan`, { method: 'DELETE' })
       .then(res => res.json()).then(data => setRiwayatPesan(data.data));
   };
 
